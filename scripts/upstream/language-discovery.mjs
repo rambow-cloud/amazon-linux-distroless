@@ -6,7 +6,8 @@ import { fetchUpstream, preserveUpstreamSource } from '../runtime/upstream.mjs';
 import { newerReleases, nodeReleases, pythonDirectories } from './language-discovery-lib.mjs';
 
 if (process.env.GITHUB_ACTIONS !== 'true') throw new Error('Resolve release candidates only in GitHub Actions');
-const commit = process.env.GITHUB_SHA;
+const mode = process.argv[2];
+const commit = mode === 'refresh' ? process.argv[3] : process.env.GITHUB_SHA;
 assert.match(commit, /^[a-f0-9]{40}$/);
 const directory = 'out/language-updates';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -27,7 +28,7 @@ async function index(url, format) {
   return response[format]();
 }
 
-if (process.argv[2] === 'observe') {
+async function observe() {
   const [nodes, pythons] = await Promise.all([index(nodeIndex, 'json'), index(pythonIndex, 'text')]);
   const node = nodeReleases(nodes);
   const python = pythonDirectories(pythons);
@@ -50,13 +51,11 @@ if (process.argv[2] === 'observe') {
       ...(candidate && config.variant === 'nodejs' && node.get(candidate)) };
     console.log(line, config.upstreamVersion, candidate ?? 'unchanged');
   }
-  const hasCandidates = Object.values(results).some(row => row.candidate);
   write(observations, { commit, results });
-  fs.appendFileSync(process.env.GITHUB_OUTPUT, 'candidates=' + hasCandidates + '\n');
-} else if (process.argv[2] === 'lock') {
-  assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
-  assert.equal(process.env.GITHUB_REPOSITORY, 'rambow-cloud/amazon-linux-distroless');
-  assert.ok(['schedule', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME));
+  return Object.values(results).some(row => row.candidate);
+}
+
+async function lock() {
   const { commit: observed, results } = read(observations);
   assert.equal(observed, commit);
   const versions = read(versionsFile);
@@ -87,6 +86,30 @@ if (process.argv[2] === 'observe') {
   assert.ok(Object.keys(diffs).length, 'No candidate locks generated');
   write(directory + '/candidate/' + versionsFile, versions);
   write(directory + '/lock-diffs.json', { sourceCommit: commit, diffs });
+}
+
+if (mode === 'lock' || mode === 'refresh') {
+  assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
+  assert.equal(process.env.GITHUB_REPOSITORY, 'rambow-cloud/amazon-linux-distroless');
+}
+
+if (mode === 'observe') {
+  const hasCandidates = await observe();
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, 'candidates=' + hasCandidates + '\n');
+} else if (mode === 'lock') {
+  assert.ok(['schedule', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME));
+  await lock();
+} else if (mode === 'refresh') {
+  assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_run');
+  let evidence = 'out/automated-input';
+  const { commit: observed } = read(evidence + '/observations.json');
+  assert.equal(observed, process.env.DISCOVERY_COMMIT, 'Discovery evidence does not match the triggering run');
+  if (observed !== commit) {
+    console.log('Protected main advanced from ' + observed + ' to ' + commit + '; refreshing language discovery.');
+    if (await observe()) await lock();
+    evidence = directory;
+  }
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, 'directory=' + evidence + '\n');
 } else {
-  throw new Error('Expected observe or lock');
+  throw new Error('Expected observe, lock, or refresh');
 }

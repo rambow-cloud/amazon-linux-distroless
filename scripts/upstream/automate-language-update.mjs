@@ -35,17 +35,18 @@ function release(tag) {
   throw new Error('Could not inspect release ' + tag + ': ' + (result.error?.message ?? result.stderr));
 }
 
-const candidateDir = 'out/automated-input';
+const candidateDir = process.env.LANGUAGE_EVIDENCE_DIR;
 const observations = read(candidateDir + '/observations.json');
 let base = git('rev-parse', 'HEAD');
-assert.equal(base, process.env.GITHUB_SHA);
-assert.equal(observations.commit, event.head_sha);
+assert.equal(observations.commit, base, 'Discovery evidence must match the checked-out commit');
+const discoveryUrl = base === event.head_sha ? event.html_url :
+  'https://github.com/' + repository + '/actions/runs/' + process.env.GITHUB_RUN_ID;
 verifyMain(base);
 reconcileIssues(base);
 const refreshPending = fs.existsSync(refreshFile) &&
   Boolean(foundationPublicationStage(publishedFoundation(foundationTag(read(refreshFile)))));
 const diffFile = candidateDir + '/lock-diffs.json';
-const changes = base === observations.commit && fs.existsSync(diffFile) ? read(diffFile) : null;
+const changes = fs.existsSync(diffFile) ? read(diffFile) : null;
 if (changes) assert.equal(base, changes.sourceCommit);
 const plans = read(stableFile);
 const hosts = mirrorHosts.filter(host => host !== 'quay.io' || process.env.QUAY_RUNTIME_MIRROR_ENABLED === 'true');
@@ -151,7 +152,7 @@ if (update.stage === 'lock') {
   const versions = read(versionsFile);
   assert.equal(read(candidateDir + '/candidate/' + versionsFile)[runtime], version);
   lockCommit = await submit(base, branchPrefix(runtime, version, 'lock'), 'Update ' + runtime + ' to ' + version,
-    'The official index announced a newer same-line release. Verified locks: ' + event.html_url,
+    'The official index announced a newer same-line release. Verified locks: ' + discoveryUrl,
     { [versionsFile]: { ...versions, [runtime]: version }, ...locks });
   git('fetch', 'origin', 'main');
   git('switch', '--detach', lockCommit);
