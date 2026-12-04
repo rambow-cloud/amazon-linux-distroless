@@ -31,6 +31,8 @@ Issue Forms apply a type and `status:triage`. Area, priority, and milestone are 
 
 The required `Issue policy` check runs from `pull_request_target`, without checking out or executing PR code. It reads the PR body and linked issues using a read-only token. Fork PRs therefore receive the same metadata checks without access to a write token.
 
+GitHub blocks `pull_request_target` by default in public repositories. When configuring this repository, create an active policy under **Settings → Actions → Policies** that includes only `.github/workflows/issue-policy.yml` and allows only the `pull_request_target` event. If the check is missing, open the `Issue policy` run and inspect its annotations for a startup failure. After restoring the policy, update the PR description to trigger a new check. [GitHub's event policy documentation](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)
+
 Each standalone closing line must reference an open issue in this repository, have the four label families set exactly once, be ready or in progress, belong to an open milestone, and contain at least one actionable unchecked or checked acceptance checkbox under `## Acceptance criteria` or `### Acceptance criteria`. The check rejects pull request numbers and issues marked as pull requests. Maintainers still review whether the criteria are meaningful and have been met.
 
 Supported form: `Closes #123` (also `Fixes` or `Resolves`; case insensitive, optional trailing period). Use one issue per line. Cross-repository and URL closing forms are intentionally not accepted by this project's policy.
