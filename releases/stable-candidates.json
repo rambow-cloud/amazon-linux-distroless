@@ -48,11 +48,11 @@
     "maxImageMiB": 104
   },
   "python314": {
-    "version": "3.14.10",
-    "sourceCommit": "64174673afd82a14bc54295c5d38543d3e67c80c",
-    "previewTag": "python314-64174673afd8-run47519663150",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python314@sha256:cfde421143b818546fe186ee47e4fcbfcacf43c58c7060d1d388c73f23566850",
-    "revision": 10,
+    "version": "3.14.11",
+    "revision": 1,
+    "sourceCommit": "936ed2c56110a2073ff5b97970bc686a4c9798b3",
+    "previewTag": "python314-936ed2c56110-run48361349380",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python314@sha256:42ab21f9c46f472077ddce84360450723f198fc7eccb346b7792f1b583c68151",
     "maxImageMiB": 104
   },
   "nodejs22": {
