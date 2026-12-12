@@ -24,7 +24,7 @@ const native = input + '/foundation-oci-indexes/evidence';
 const provenance = read(native + '/provenance.json');
 assert.equal(provenance.sourceCommit, process.env.GITHUB_SHA);
 const gate = vulnerabilityGate(read('releases/vulnerability-exceptions.json'));
-const scanner = alasScanner(out, execute, read, sha256File, (_scope, rows) => rows);
+const scanner = await alasScanner(out, execute, read, sha256File, (_scope, rows) => rows);
 const report = {};
 
 function asset(tag, name, checksum) {

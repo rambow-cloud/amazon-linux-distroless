@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { validateScan } from './java21-policy.mjs';
 import { verifyDatabaseAge } from './vulnerability-policy.mjs';
+import { dockerTransfer } from './docker-transfer.mjs';
 
-export function alasScanner(out, execute, read, hash, assessment) {
+export async function alasScanner(out, execute, read, hash, assessment) {
   const scanner = 'aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb';
   const cache = out + '-trivy-cache';
   const databaseFile = cache + '/db/trivy.db';
@@ -12,7 +13,7 @@ export function alasScanner(out, execute, read, hash, assessment) {
     '--tmpfs', '/tmp:rw,nosuid,nodev,mode=1777', '--mount', 'type=bind,src=' + process.cwd() + ',dst=/work',
     '--mount', 'type=bind,src=' + process.cwd() + '/' + cache + ',dst=/cache',
     '-e', 'HOME=/tmp', '-e', 'TRIVY_SKIP_VERSION_CHECK=true'];
-  execute('docker', ['pull', '--platform', 'linux/amd64', scanner]);
+  await dockerTransfer(execute, ['pull', '--platform', 'linux/amd64', scanner]);
   execute('docker', [...common, scanner, '--cache-dir', '/cache', 'image', '--download-db-only']);
   const metadataFile = cache + '/db/metadata.json';
   const database = { sha256: hash(databaseFile), metadataSHA256: hash(metadataFile), metadata: read(metadataFile) };

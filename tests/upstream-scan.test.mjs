@@ -31,7 +31,7 @@ test('the approved Python exception matches only its CVE, package, version, runt
 });
 
 for (const fixableOnly of [true, false]) {
-  test((fixableOnly ? 'preview' : 'stable') + ' scanner retains raw matches and records the exact applied exception', t => {
+  test((fixableOnly ? 'preview' : 'stable') + ' scanner retains raw matches and records the exact applied exception', async t => {
     for (const name of ['getuid', 'getgid']) {
       const descriptor = Object.getOwnPropertyDescriptor(process, name);
       Object.defineProperty(process, name, { value: () => 1000, configurable: true });
@@ -56,7 +56,7 @@ for (const fixableOnly of [true, false]) {
       return JSON.stringify({ matches });
     };
     const gate = vulnerabilityGate(exceptions, now);
-    const scanner = upstreamScanner('out/test', execute, capture, () => 'database-digest', {
+    const scanner = await upstreamScanner('out/test', execute, capture, () => 'database-digest', {
       fixableOnly, assessment: (arch, findings) => gate({ ...scope, arch }, findings),
     });
     for (const arch of ['amd64', 'arm64']) {

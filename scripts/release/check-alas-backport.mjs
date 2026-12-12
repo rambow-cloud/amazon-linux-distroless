@@ -13,7 +13,7 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const write = (file, value) => fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
 const advisory = 'CVE-2023-0464';
 const actual = {};
-const scanner = alasScanner(out, execute, read, sha256File, (_sample, findings) => findings);
+const scanner = await alasScanner(out, execute, read, sha256File, (_sample, findings) => findings);
 for (const [sample, release] of [['before', '1.amzn2023.0.1'], ['fixed', '1.amzn2023.0.2']]) {
   const name = 'openssl-libs';
   const identity = { name, epoch: '1', version: '3.0.8', release, arch: 'x86_64',

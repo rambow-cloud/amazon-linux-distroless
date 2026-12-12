@@ -18,7 +18,7 @@ assert.equal(index.commit, process.env.GITHUB_SHA, 'Scan only the current qualif
 assert.equal(evidence.execution, 'native');
 const gate = vulnerabilityGate(read('releases/vulnerability-exceptions.json'));
 fs.mkdirSync(out, { recursive: true });
-const scanner = alasScanner(out, execute, read, hash, (key, findings) => {
+const scanner = await alasScanner(out, execute, read, hash, (key, findings) => {
   const [runtime, arch] = key.split('-');
   return gate({ scanner: 'alas', runtime, arch }, findings);
 });

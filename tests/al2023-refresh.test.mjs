@@ -3,12 +3,20 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { difference } from '../scripts/release/refresh-diff.mjs';
 import { foundationMirror, foundationPublicationStage } from '../scripts/release/refresh-baseline.mjs';
-import { families, foundationTag, lockPath, newerSnapshot, nextStableCandidate, refreshFile, specPath,
+import { families, foundationTag, lockPath, newerSnapshot, nextStableCandidate, pendingLanguageUpdates, refreshFile, specPath,
   verifyRefresh } from '../scripts/upstream/al2023-refresh-policy.mjs';
 
 const ref = digit => 'public.ecr.aws/amazonlinux/amazonlinux@sha256:' + digit.repeat(64);
 const old = { builder: ref('a'), releasever: '2023.12.20261102' };
 const next = { builder: ref('b'), releasever: '2023.12.20261109' };
+
+test('new snapshots wait for a newer runtime lock to reach stable and reject rollbacks', () => {
+  const locks = { nodejs22: { upstreamVersion: '22.24.0' } };
+  const pending = version => pendingLanguageUpdates(locks, { nodejs22: { version } });
+  assert.deepEqual(pending('22.23.5'), ['nodejs22 22.24.0']);
+  assert.deepEqual(pending('22.24.0'), []);
+  assert.throws(() => pending('22.25.0'), /newer than the committed lock/);
+});
 
 test('AL2023 discovery accepts a newer snapshot or same-snapshot digest, and rejects repeats and rollbacks', () => {
   assert.ok(newerSnapshot(old, next));

@@ -105,7 +105,7 @@ jobs:
       contains(fromJSON('["schedule","workflow_dispatch"]'), github.event.workflow_run.event) &&
       vars.UPSTREAM_UPDATE_APP_CLIENT_ID != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 75
     concurrency:
       group: unattended-runtime-updates
       queue: max
