@@ -2,25 +2,13 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { setTimeout as pause } from 'node:timers/promises';
+import { dockerTransfer } from './docker-transfer.mjs';
 import { validateIndex } from './java21-policy.mjs';
 import { alasScanner } from './alas-scan.mjs';
 import { upstreamScanner } from './upstream-scan.mjs';
 import { sha256File as hash } from './file-digest.mjs';
 import { previewReleaseTag } from './stable-policy.mjs';
 import { vulnerabilityGate } from './vulnerability-policy.mjs';
-
-export async function pushPreviewLeaf(reference, capture, sleep = pause) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return capture('docker', ['push', reference]);
-    } catch (error) {
-      if (attempt === 3) throw error;
-      console.warn(`Push attempt ${attempt} failed for ${reference}. Retrying in 20 seconds.`);
-      await sleep(20_000);
-    }
-  }
-}
 
 // Profile identity/validator comes from a reviewed language-specific entry point.
 export async function publish(profile) {
@@ -50,11 +38,11 @@ export async function publish(profile) {
   if (existing.status === 0) throw new Error('This immutable preview release already exists; inspect it before deliberate recovery');
   if (!/not found|release not found|HTTP 404/i.test(existing.stderr || '')) throw new Error('Could not establish release-tag availability: ' + existing.stderr);
 
-  const alas = alasScanner(out, execute, read, hash);
+  const alas = await alasScanner(out, execute, read, hash);
   const scans = {};
   const upstreamScans = {};
   const gate = vulnerabilityGate(read('releases/vulnerability-exceptions.json'));
-  const upstream = profile.upstream ? upstreamScanner(out, execute, capture, hash, {
+  const upstream = profile.upstream ? await upstreamScanner(out, execute, capture, hash, {
     assessment: (arch, findings) => gate({ scanner: 'grype', runtime: line, arch }, findings),
     fixableOnly: true,
   }) : null;
@@ -88,7 +76,7 @@ export async function publish(profile) {
     assert.equal(image.Id,records[arch].image.id); assert.equal(image.Architecture,arch);
     const leaf = immutable+'-'+arch;
     execute('docker',['tag',image.Id,leaf]);
-    const pushed = await pushPreviewLeaf(leaf, capture);
+    const pushed = await dockerTransfer(capture, ['push', leaf]);
     const digest = /digest:\s*(sha256:[a-f0-9]{64})/.exec(pushed)?.[1]; assert.ok(digest,'Missing pushed manifest digest'); leaves[arch]=digest;
   }
   const descriptionKey = 'org.opencontainers.image.description';

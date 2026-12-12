@@ -312,11 +312,11 @@ if (mirror) {
   process.exit(0);
 }
 
-function scanCandidate() {
+async function scanCandidate() {
   const gate = vulnerabilityGate(read('releases/vulnerability-exceptions.json'));
   const assess = scanner => (arch, matches) => gate({ scanner, runtime, arch }, matches);
-  const alas = alasScanner(out, execute, read, hash, assess('alas'));
-  const grype = upstream ? upstreamScanner(out, execute, capture, hash, { assessment: assess('grype') }) : null;
+  const alas = await alasScanner(out, execute, read, hash, assess('alas'));
+  const grype = upstream ? await upstreamScanner(out, execute, capture, hash, { assessment: assess('grype') }) : null;
   const scans = {};
   const upstreamScans = {};
   for (const arch of architectures) {
@@ -343,7 +343,7 @@ if (!publish) {
   if (batch && alreadyPublished) {
     write(out + '/preflight.json', { identity: scanIdentity, existing: publishedStableRecord().releaseUrl });
   } else {
-    const scanHashes = scanCandidate();
+    const scanHashes = await scanCandidate();
     if (batch) write(out + '/preflight.json', { identity: scanIdentity, checkedAt: new Date().toISOString(), scanHashes });
   }
 }
@@ -353,7 +353,7 @@ if (publish) {
   if (alreadyPublished) {
     record = publishedStableRecord();
   } else {
-    const scanHashes = batch ? reuseStableScan('out/stable-preflight', out, plan, scanIdentity) : scanCandidate();
+    const scanHashes = batch ? reuseStableScan('out/stable-preflight', out, plan, scanIdentity) : await scanCandidate();
     record = {
       ...required, previousReference: oldReference,
       promotionRun: 'https://github.com/' + repository + '/actions/runs/' + process.env.GITHUB_RUN_ID,

@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { newerReleases, nodeReleases, pythonDirectories } from '../scripts/upstream/language-discovery-lib.mjs';
+import { newerReleases, nodeReleases, pythonDirectories, pythonReleaseReady } from '../scripts/upstream/language-discovery-lib.mjs';
+
+test('CPython discovery waits for the signature bundle and surfaces registry errors', async () => {
+  const archive = 'https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz';
+  const inspect = status => pythonReleaseReady(archive, async (url, method) => {
+    assert.equal(method, 'HEAD');
+    assert.ok([archive, archive + '.sigstore'].includes(url));
+    return new Response(null, { status: url === archive ? 200 : status });
+  });
+  assert.equal(await inspect(404), false);
+  assert.equal(await inspect(200), true);
+  await assert.rejects(inspect(503), /HTTP 503/);
+});
 
 test('CPython selects newer final patch directories in the exact minor line', () => {
   const index = ['3.14.9', '3.14.10', '3.14.8', '3.15.1', '3.14.11rc1', '03.14.12']

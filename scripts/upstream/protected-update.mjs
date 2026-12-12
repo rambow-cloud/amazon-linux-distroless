@@ -73,6 +73,7 @@ export function protectedUpdateClient({ execute = execFileSync, sleep = setTimeo
       git('merge-base', '--is-ancestor', mergeCommit.oid, base);
       completeStageIssue(pr, issue);
     }
+    return [...open.values()];
   }
 
   function approvedCommit(prefix, base, matches) {

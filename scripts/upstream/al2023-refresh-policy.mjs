@@ -4,6 +4,17 @@ import { architectures, compareVersions } from '../release/stable-policy.mjs';
 import { snapshot, validateRef } from './discovery-lib.mjs';
 
 export const refreshFile = 'releases/al2023-refresh.json';
+
+export function pendingLanguageUpdates(runtimes, plans) {
+  const pending = [];
+  for (const [id, config] of Object.entries(runtimes)) {
+    const order = compareVersions(config.upstreamVersion, plans[id].version, id);
+    assert.ok(order >= 0, 'The stable plan is newer than the committed lock for ' + id);
+    if (order > 0) pending.push(id + ' ' + config.upstreamVersion);
+  }
+  return pending;
+}
+
 export const families = ['foundation', 'java17', 'java21', 'java25', 'python', 'nodejs'];
 export const refreshGate = 'Full native runtime matrix and reproducibility gate';
 export const specPath = family => 'images/' + (family.startsWith('java') ? family : 'upstream') + '/packages.json';

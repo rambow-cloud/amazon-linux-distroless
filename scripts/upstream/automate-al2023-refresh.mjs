@@ -6,7 +6,7 @@ import { currentFoundation, foundationPublicationStage, publishedFoundation, pub
 import { architectures, compareVersions, latestStableRelease, previewReleaseTag, repository, stablePlan } from '../release/stable-policy.mjs';
 import { mirrorHosts, registryDigest, stableMirror } from '../release/stable-registry.mjs';
 import { runtimes } from '../runtime/config.mjs';
-import { families, foundationTag, lockPath, nextStableCandidate, refreshFile, refreshGate, specPath,
+import { families, foundationTag, lockPath, nextStableCandidate, pendingLanguageUpdates, refreshFile, refreshGate, specPath,
   verifyRefresh } from './al2023-refresh-policy.mjs';
 import { stableFile } from './automation-policy.mjs';
 import { completedProposal, matchesProposal } from './discovery-lib.mjs';
@@ -32,7 +32,7 @@ const { run, git, gh, summary, commitJSON, approvedCommit, verifyMain, submit, s
 let base = git('rev-parse', 'HEAD');
 assert.equal(base, process.env.GITHUB_SHA);
 verifyMain(base);
-reconcileIssues(base);
+const openIssues = reconcileIssues(base);
 assert.equal(git('remote', 'get-url', 'origin').replace(/\.git$/, ''), 'https://github.com/' + repository);
 gh('auth', 'setup-git');
 
@@ -44,7 +44,7 @@ const pinnedPaths = [...new Set(families.flatMap(family =>
   [specPath(family), ...architectures.map(arch => lockPath(family, arch))]))];
 const previewPaths = [...pinnedPaths, 'images/', 'locks/upstream/', 'scripts/java21/', 'scripts/runtime/',
   'scripts/release/publish.mjs', 'security/'];
-const deadline = Date.now() + 49 * 60_000;
+const deadline = Date.now() + 69 * 60_000;
 const minutesLeft = () => Math.max(1, Math.floor((deadline - Date.now()) / 60_000));
 let refresh = fs.existsSync(refreshFile) ? read(refreshFile) : null;
 const foundationStageFor = target => foundationPublicationStage(publishedFoundation(foundationTag(target)));
@@ -60,8 +60,12 @@ function adopt(commit) {
   verifyMain(base);
 }
 
+function proposalReport(target) {
+  return { candidate: { ref: target.builder, platform: 'linux/amd64', releasever: target.releasever } };
+}
+
 function trackingIssue(target, advance = false) {
-  const report = { candidate: { ref: target.builder, platform: 'linux/amd64', releasever: target.releasever } };
+  const report = proposalReport(target);
   const issues = JSON.parse(run('gh', ['api', '--paginate', '--slurp',
     'repos/' + repository + '/issues?state=all&per_page=100'], {
     env: { ...process.env, GH_TOKEN: process.env.ACTION_TOKEN },
@@ -81,6 +85,16 @@ function trackingIssue(target, advance = false) {
   return issue;
 }
 
+// A child publication can finish after the coordinator has stopped waiting.
+if (refresh && !foundationStage) {
+  const report = proposalReport(refresh);
+  const issue = openIssues.find(row => row.user.login === 'github-actions[bot]' && matchesProposal(report, row));
+  if (issue) {
+    actionAPI('issues/' + issue.number, 'PATCH', completedProposal(issue));
+    summary('Completed verified AL2023 refresh: ' + issue.html_url);
+  }
+}
+
 if (foundationStage) {
   lockCommit = approvedCommit(prefix('lock', refresh), base, commit =>
     matches(commit, refreshFile, refresh) && sameFiles(commit, base, pinnedPaths));
@@ -90,9 +104,11 @@ if (foundationStage) {
   assert.equal(event.head_sha, base, 'The discovery run is stale');
   assert.equal(plan.builder, discovery.candidate.ref);
   assert.equal(plan.releasever, discovery.candidate.releasever);
-  const plans = read(stableFile);
-  for (const [id, config] of Object.entries(runtimes)) {
-    assert.equal(config.upstreamVersion, plans[id].version, 'Complete the pending upstream language update first');
+  const pending = pendingLanguageUpdates(runtimes, read(stableFile));
+  if (pending.length) {
+    summary('Deferred AL2023 ' + plan.releasever + ' until the language updater promotes ' + pending.join(', ') +
+      '. The next AL2023 discovery will reconsider the latest snapshot.');
+    process.exit(0);
   }
   const issue = trackingIssue(plan, true);
   if (issue.state !== 'open') {
@@ -235,6 +251,8 @@ function languagesPublished() {
     });
   });
 }
+// Publication can outlast the App token used for the protected PRs.
+process.env.GH_TOKEN = process.env.ACTION_TOKEN;
 if (!languagesPublished()) {
   const workflow = 'runtime-stable.yml';
   const id = pendingRun(workflow, 'Stable publish all') ?? start(workflow, { runtime: 'all', mode: 'publish' }, base);

@@ -6,6 +6,15 @@ export function pythonDirectories(index) {
   return [...new Set(names.filter(name => final.test(name)))];
 }
 
+export async function pythonReleaseReady(archive, request) {
+  for (const url of [archive, archive + '.sigstore']) {
+    const response = await request(url, 'HEAD');
+    if (response.status === 404) return false;
+    if (!response.ok) throw new Error('Could not inspect ' + url + ': HTTP ' + response.status);
+  }
+  return true;
+}
+
 export function nodeReleases(index) {
   assert.ok(Array.isArray(index), 'Invalid Node.js release index');
   const result = new Map();

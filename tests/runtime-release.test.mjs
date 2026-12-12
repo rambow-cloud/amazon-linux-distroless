@@ -1,23 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pushPreviewLeaf } from '../scripts/release/publish.mjs';
+import { dockerTransfer } from '../scripts/release/docker-transfer.mjs';
 import { validateRuntimeReports } from '../scripts/release/runtime-policy.mjs';
 
-test('preview push retries the same image at most three times', async t => {
+test('scanner pulls and preview pushes retry the same image with a three-attempt limit', async t => {
   t.mock.method(console, 'warn', () => {});
   const reference = 'ghcr.io/example/java:preview-arm64';
   const failure = new Error('unknown blob');
 
-  for (const succeeds of [true, false]) {
+  for (const expected of [['push', reference], ['pull', '--platform', 'linux/amd64', 'anchore/grype@sha256:' + 'a'.repeat(64)]]) {
     const delays = [];
     let attempts = 0;
-    const result = pushPreviewLeaf(reference, (command, args) => {
+    const result = dockerTransfer((command, args) => {
       assert.equal(command, 'docker');
-      assert.deepEqual(args, ['push', reference]);
-      if (++attempts === 3 && succeeds) return 'pushed';
+      assert.deepEqual(args, expected);
+      if (++attempts === 3 && args[0] === 'push') return 'pushed';
       throw failure;
-    }, async milliseconds => { delays.push(milliseconds); });
-    if (succeeds) assert.equal(await result, 'pushed');
+    }, [...expected], async milliseconds => { delays.push(milliseconds); });
+    if (expected[0] === 'push') assert.equal(await result, 'pushed');
     else await assert.rejects(result, error => error === failure);
     assert.equal(attempts, 3);
     assert.deepEqual(delays, [20_000, 20_000]);

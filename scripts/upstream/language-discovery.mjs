@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runtimes } from '../runtime/config.mjs';
 import { fetchUpstream, preserveUpstreamSource } from '../runtime/upstream.mjs';
-import { newerReleases, nodeReleases, pythonDirectories } from './language-discovery-lib.mjs';
+import { newerReleases, nodeReleases, pythonDirectories, pythonReleaseReady } from './language-discovery-lib.mjs';
 
 if (process.env.GITHUB_ACTIONS !== 'true') throw new Error('Resolve release candidates only in GitHub Actions');
 const mode = process.argv[2];
@@ -37,12 +37,7 @@ async function observe() {
     const available = newerReleases(config, config.variant === 'python' ? python : node.keys());
     let candidate = null;
     for (const version of available) {
-      if (config.variant === 'python') {
-        // CPython can create a version directory before the final archive is available.
-        const response = await request(pythonArchive(version), 'HEAD');
-        if (response.status === 404) continue;
-        if (!response.ok) throw new Error('Could not inspect the final CPython archive: HTTP ' + response.status);
-      }
+      if (config.variant === 'python' && !await pythonReleaseReady(pythonArchive(version), request)) continue;
       candidate = version;
       break;
     }
