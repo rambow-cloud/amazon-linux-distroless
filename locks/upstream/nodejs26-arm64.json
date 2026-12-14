@@ -1,9 +1,9 @@
 {
-  "version": "26.14.0",
-  "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.xz",
-  "sha256": "99064162db575e6a4cf77a6c34ea278b41d535808078766ec6ebd833915e872b",
-  "sourceUrl": "https://nodejs.org/dist/v26.14.0/node-v26.14.0.tar.xz",
-  "sourceSha256": "41986f2c0cca26730f1861865b4f2ef51b15abc16865f564ca20f87010aad622",
+  "version": "26.15.0",
+  "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-arm64.tar.xz",
+  "sha256": "9e5b85bcf94d014fa1790a3215f9d72974ad5832fa9f9b9459fa01d415fd30af",
+  "sourceUrl": "https://nodejs.org/dist/v26.15.0/node-v26.15.0.tar.xz",
+  "sourceSha256": "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b",
   "signature": {
     "type": "openpgp",
     "signer": "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356",
