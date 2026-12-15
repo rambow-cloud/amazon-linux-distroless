@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "builder_tag": "public.ecr.aws/amazonlinux/amazonlinux@sha256:9de81335e303741c2ec502a073ab4a4f8c81f0fca8c9e69331c60f93960d9072",
-  "releasever": "2023.12.20261211",
+  "builder_tag": "public.ecr.aws/amazonlinux/amazonlinux@sha256:e21d9648cbc2158506b0f7568656266afcdc76d9cc2d122b4161ac5f3c549f89",
+  "releasever": "2023.12.20261215",
   "roots": {
     "base": [
       "glibc",
