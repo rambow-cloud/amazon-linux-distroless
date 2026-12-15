@@ -1,9 +1,9 @@
 {
-  "builder": "public.ecr.aws/amazonlinux/amazonlinux@sha256:9de81335e303741c2ec502a073ab4a4f8c81f0fca8c9e69331c60f93960d9072",
+  "builder": "public.ecr.aws/amazonlinux/amazonlinux@sha256:e21d9648cbc2158506b0f7568656266afcdc76d9cc2d122b4161ac5f3c549f89",
   "platform": "linux/amd64",
-  "releasever": "2023.12.20261211",
+  "releasever": "2023.12.20261215",
   "schema_version": 1,
-  "source_date_epoch": 1797112155,
+  "source_date_epoch": 1797279072,
   "sources": [
     {
       "arch": "src",
@@ -20,13 +20,13 @@
     {
       "arch": "src",
       "epoch": "0",
-      "filename": "alsa-lib-1.2.7.2-1.amzn2023.0.5.src.rpm",
+      "filename": "alsa-lib-1.2.7.2-1.amzn2023.0.6.src.rpm",
       "license": "LGPLv2+",
       "name": "alsa-lib",
-      "release": "1.amzn2023.0.5",
-      "sha256": "f4d03c3f128c637b44117979c621c01d6e6ebc7c87dd548d40fadcb7c372494b",
+      "release": "1.amzn2023.0.6",
+      "sha256": "61c930dd81f1f67baede566581c6df3bd09bb8490b3db1d4e1d557722a4da667",
       "signature_verified": true,
-      "url": "https://cdn.amazonlinux.com/al2023/blobstore/f4d03c3f128c637b44117979c621c01d6e6ebc7c87dd548d40fadcb7c372494b/alsa-lib-1.2.7.2-1.amzn2023.0.5.src.rpm",
+      "url": "https://cdn.amazonlinux.com/al2023/blobstore/61c930dd81f1f67baede566581c6df3bd09bb8490b3db1d4e1d557722a4da667/alsa-lib-1.2.7.2-1.amzn2023.0.6.src.rpm",
       "version": "1.2.7.2"
     },
     {
@@ -332,13 +332,13 @@
     {
       "arch": "src",
       "epoch": "0",
-      "filename": "libX11-1.8.10-2.amzn2023.0.3.src.rpm",
+      "filename": "libX11-1.8.10-2.amzn2023.0.4.src.rpm",
       "license": "MIT AND X11",
       "name": "libX11",
-      "release": "2.amzn2023.0.3",
-      "sha256": "3f3e90469eb091e4d2b679df94e0053c377f4bc4b0eee15afaf01c3778f5750f",
+      "release": "2.amzn2023.0.4",
+      "sha256": "9031b0c519937a233c4eeb5d03d26a1e22e1855626788fc9c4b7c551d6e41abf",
       "signature_verified": true,
-      "url": "https://cdn.amazonlinux.com/al2023/blobstore/3f3e90469eb091e4d2b679df94e0053c377f4bc4b0eee15afaf01c3778f5750f/libX11-1.8.10-2.amzn2023.0.3.src.rpm",
+      "url": "https://cdn.amazonlinux.com/al2023/blobstore/9031b0c519937a233c4eeb5d03d26a1e22e1855626788fc9c4b7c551d6e41abf/libX11-1.8.10-2.amzn2023.0.4.src.rpm",
       "version": "1.8.10"
     },
     {
@@ -596,14 +596,14 @@
     {
       "arch": "src",
       "epoch": "0",
-      "filename": "system-release-2023.12.20261211-0.amzn2023.src.rpm",
+      "filename": "system-release-2023.12.20261215-0.amzn2023.src.rpm",
       "license": "MIT",
       "name": "system-release",
       "release": "0.amzn2023",
-      "sha256": "a103fd5c5962f5c49ad5dcaf12bc9d1101d68a5d72b0464846efe689869600ba",
+      "sha256": "fd98617a9d5620d8f81c122ebaec56037f851d27c2e381478ba12aa7ce602cfd",
       "signature_verified": true,
-      "url": "https://cdn.amazonlinux.com/al2023/blobstore/a103fd5c5962f5c49ad5dcaf12bc9d1101d68a5d72b0464846efe689869600ba/system-release-2023.12.20261211-0.amzn2023.src.rpm",
-      "version": "2023.12.20261211"
+      "url": "https://cdn.amazonlinux.com/al2023/blobstore/fd98617a9d5620d8f81c122ebaec56037f851d27c2e381478ba12aa7ce602cfd/system-release-2023.12.20261215-0.amzn2023.src.rpm",
+      "version": "2023.12.20261215"
     },
     {
       "arch": "src",
@@ -656,7 +656,7 @@
   ],
   "tool_packages": [
     "alternatives-0:1.15-2.amzn2023.0.2.x86_64",
-    "amazon-linux-repo-cdn-0:2023.12.20261211-0.amzn2023.noarch",
+    "amazon-linux-repo-cdn-0:2023.12.20261215-0.amzn2023.noarch",
     "audit-libs-0:3.1.5-1.amzn2023.0.2.x86_64",
     "basesystem-0:11-11.amzn2023.0.2.noarch",
     "bash-0:5.2.15-1.amzn2023.0.2.x86_64",
@@ -773,7 +773,7 @@
     "sed-0:4.8-7.amzn2023.0.2.x86_64",
     "setup-0:2.13.7-3.amzn2023.0.2.noarch",
     "sqlite-libs-0:3.40.0-1.amzn2023.0.10.x86_64",
-    "system-release-0:2023.12.20261211-0.amzn2023.noarch",
+    "system-release-0:2023.12.20261215-0.amzn2023.noarch",
     "systemd-libs-0:252.23-16.amzn2023.x86_64",
     "tzdata-0:2026f-1.amzn2023.0.1.noarch",
     "xz-libs-0:5.2.5-9.amzn2023.0.2.x86_64",
@@ -803,15 +803,15 @@
         {
           "arch": "noarch",
           "epoch": "0",
-          "filename": "amazon-linux-repo-cdn-2023.12.20261211-0.amzn2023.noarch.rpm",
+          "filename": "amazon-linux-repo-cdn-2023.12.20261215-0.amzn2023.noarch.rpm",
           "license": "MIT",
           "name": "amazon-linux-repo-cdn",
           "release": "0.amzn2023",
-          "sha256": "d4c4d29dbae65c11b9c8c4211b699b55e3830ec629399945643176a9c3992348",
+          "sha256": "5a9954c6e42de239d4cd90264be4ede2802cc692fb1457edfeb91d5191c36aaf",
           "signature_verified": true,
-          "source_rpm": "system-release-2023.12.20261211-0.amzn2023.src.rpm",
-          "url": "https://cdn.amazonlinux.com/al2023/blobstore/d4c4d29dbae65c11b9c8c4211b699b55e3830ec629399945643176a9c3992348/amazon-linux-repo-cdn-2023.12.20261211-0.amzn2023.noarch.rpm",
-          "version": "2023.12.20261211"
+          "source_rpm": "system-release-2023.12.20261215-0.amzn2023.src.rpm",
+          "url": "https://cdn.amazonlinux.com/al2023/blobstore/5a9954c6e42de239d4cd90264be4ede2802cc692fb1457edfeb91d5191c36aaf/amazon-linux-repo-cdn-2023.12.20261215-0.amzn2023.noarch.rpm",
+          "version": "2023.12.20261215"
         },
         {
           "arch": "noarch",
@@ -1206,15 +1206,15 @@
         {
           "arch": "noarch",
           "epoch": "0",
-          "filename": "system-release-2023.12.20261211-0.amzn2023.noarch.rpm",
+          "filename": "system-release-2023.12.20261215-0.amzn2023.noarch.rpm",
           "license": "MIT",
           "name": "system-release",
           "release": "0.amzn2023",
-          "sha256": "4339cf43c29ff029d66c8cb70e1d80cdd298e757b31d06ad5021be13673865e5",
+          "sha256": "7119d1ad7c53d6b0cc372c34ea9a0d99f7679be46eb66e625f822b27a75a5375",
           "signature_verified": true,
-          "source_rpm": "system-release-2023.12.20261211-0.amzn2023.src.rpm",
-          "url": "https://cdn.amazonlinux.com/al2023/blobstore/4339cf43c29ff029d66c8cb70e1d80cdd298e757b31d06ad5021be13673865e5/system-release-2023.12.20261211-0.amzn2023.noarch.rpm",
-          "version": "2023.12.20261211"
+          "source_rpm": "system-release-2023.12.20261215-0.amzn2023.src.rpm",
+          "url": "https://cdn.amazonlinux.com/al2023/blobstore/7119d1ad7c53d6b0cc372c34ea9a0d99f7679be46eb66e625f822b27a75a5375/system-release-2023.12.20261215-0.amzn2023.noarch.rpm",
+          "version": "2023.12.20261215"
         },
         {
           "arch": "noarch",
@@ -1254,14 +1254,14 @@
         {
           "arch": "x86_64",
           "epoch": "0",
-          "filename": "alsa-lib-1.2.7.2-1.amzn2023.0.5.x86_64.rpm",
+          "filename": "alsa-lib-1.2.7.2-1.amzn2023.0.6.x86_64.rpm",
           "license": "LGPLv2+",
           "name": "alsa-lib",
-          "release": "1.amzn2023.0.5",
-          "sha256": "2745ab1f37c548f7a31209a36758dc2c5969c9b967e6934aad7fdc286033a2ab",
+          "release": "1.amzn2023.0.6",
+          "sha256": "5c3d3e2005e241257742416e89e832bcb05845b6ad294ad10f749d36c8ec65bc",
           "signature_verified": true,
-          "source_rpm": "alsa-lib-1.2.7.2-1.amzn2023.0.5.src.rpm",
-          "url": "https://cdn.amazonlinux.com/al2023/blobstore/2745ab1f37c548f7a31209a36758dc2c5969c9b967e6934aad7fdc286033a2ab/alsa-lib-1.2.7.2-1.amzn2023.0.5.x86_64.rpm",
+          "source_rpm": "alsa-lib-1.2.7.2-1.amzn2023.0.6.src.rpm",
+          "url": "https://cdn.amazonlinux.com/al2023/blobstore/5c3d3e2005e241257742416e89e832bcb05845b6ad294ad10f749d36c8ec65bc/alsa-lib-1.2.7.2-1.amzn2023.0.6.x86_64.rpm",
           "version": "1.2.7.2"
         },
         {
@@ -1280,15 +1280,15 @@
         {
           "arch": "noarch",
           "epoch": "0",
-          "filename": "amazon-linux-repo-cdn-2023.12.20261211-0.amzn2023.noarch.rpm",
+          "filename": "amazon-linux-repo-cdn-2023.12.20261215-0.amzn2023.noarch.rpm",
           "license": "MIT",
           "name": "amazon-linux-repo-cdn",
           "release": "0.amzn2023",
-          "sha256": "d4c4d29dbae65c11b9c8c4211b699b55e3830ec629399945643176a9c3992348",
+          "sha256": "5a9954c6e42de239d4cd90264be4ede2802cc692fb1457edfeb91d5191c36aaf",
           "signature_verified": true,
-          "source_rpm": "system-release-2023.12.20261211-0.amzn2023.src.rpm",
-          "url": "https://cdn.amazonlinux.com/al2023/blobstore/d4c4d29dbae65c11b9c8c4211b699b55e3830ec629399945643176a9c3992348/amazon-linux-repo-cdn-2023.12.20261211-0.amzn2023.noarch.rpm",
-          "version": "2023.12.20261211"
+          "source_rpm": "system-release-2023.12.20261215-0.amzn2023.src.rpm",
+          "url": "https://cdn.amazonlinux.com/al2023/blobstore/5a9954c6e42de239d4cd90264be4ede2802cc692fb1457edfeb91d5191c36aaf/amazon-linux-repo-cdn-2023.12.20261215-0.amzn2023.noarch.rpm",
+          "version": "2023.12.20261215"
         },
         {
           "arch": "noarch",
@@ -1631,27 +1631,27 @@
         {
           "arch": "x86_64",
           "epoch": "0",
-          "filename": "libX11-1.8.10-2.amzn2023.0.3.x86_64.rpm",
+          "filename": "libX11-1.8.10-2.amzn2023.0.4.x86_64.rpm",
           "license": "MIT AND X11",
           "name": "libX11",
-          "release": "2.amzn2023.0.3",
-          "sha256": "7b687096b5029454bd13f418e868a481dfb9dd00585dafe6346310bf2df41d3a",
+          "release": "2.amzn2023.0.4",
+          "sha256": "ec5b02421515f7afec308c0a65f7c4b930c1cf4cd0de7e5bb141050f1445fedf",
           "signature_verified": true,
-          "source_rpm": "libX11-1.8.10-2.amzn2023.0.3.src.rpm",
-          "url": "https://cdn.amazonlinux.com/al2023/blobstore/7b687096b5029454bd13f418e868a481dfb9dd00585dafe6346310bf2df41d3a/libX11-1.8.10-2.amzn2023.0.3.x86_64.rpm",
+          "source_rpm": "libX11-1.8.10-2.amzn2023.0.4.src.rpm",
+          "url": "https://cdn.amazonlinux.com/al2023/blobstore/ec5b02421515f7afec308c0a65f7c4b930c1cf4cd0de7e5bb141050f1445fedf/libX11-1.8.10-2.amzn2023.0.4.x86_64.rpm",
           "version": "1.8.10"
         },
         {
           "arch": "noarch",
           "epoch": "0",
-          "filename": "libX11-common-1.8.10-2.amzn2023.0.3.noarch.rpm",
+          "filename": "libX11-common-1.8.10-2.amzn2023.0.4.noarch.rpm",
           "license": "MIT AND X11",
           "name": "libX11-common",
-          "release": "2.amzn2023.0.3",
-          "sha256": "99486d63ab74428e5709397a8f8864ec441dee1463f72fcf8a8ce8c7cc78977f",
+          "release": "2.amzn2023.0.4",
+          "sha256": "682aa8a23b8857c605a65a84ed895264ac562a18e2981f692b10a6a9a28f982e",
           "signature_verified": true,
-          "source_rpm": "libX11-1.8.10-2.amzn2023.0.3.src.rpm",
-          "url": "https://cdn.amazonlinux.com/al2023/blobstore/99486d63ab74428e5709397a8f8864ec441dee1463f72fcf8a8ce8c7cc78977f/libX11-common-1.8.10-2.amzn2023.0.3.noarch.rpm",
+          "source_rpm": "libX11-1.8.10-2.amzn2023.0.4.src.rpm",
+          "url": "https://cdn.amazonlinux.com/al2023/blobstore/682aa8a23b8857c605a65a84ed895264ac562a18e2981f692b10a6a9a28f982e/libX11-common-1.8.10-2.amzn2023.0.4.noarch.rpm",
           "version": "1.8.10"
         },
         {
@@ -2073,15 +2073,15 @@
         {
           "arch": "noarch",
           "epoch": "0",
-          "filename": "system-release-2023.12.20261211-0.amzn2023.noarch.rpm",
+          "filename": "system-release-2023.12.20261215-0.amzn2023.noarch.rpm",
           "license": "MIT",
           "name": "system-release",
           "release": "0.amzn2023",
-          "sha256": "4339cf43c29ff029d66c8cb70e1d80cdd298e757b31d06ad5021be13673865e5",
+          "sha256": "7119d1ad7c53d6b0cc372c34ea9a0d99f7679be46eb66e625f822b27a75a5375",
           "signature_verified": true,
-          "source_rpm": "system-release-2023.12.20261211-0.amzn2023.src.rpm",
-          "url": "https://cdn.amazonlinux.com/al2023/blobstore/4339cf43c29ff029d66c8cb70e1d80cdd298e757b31d06ad5021be13673865e5/system-release-2023.12.20261211-0.amzn2023.noarch.rpm",
-          "version": "2023.12.20261211"
+          "source_rpm": "system-release-2023.12.20261215-0.amzn2023.src.rpm",
+          "url": "https://cdn.amazonlinux.com/al2023/blobstore/7119d1ad7c53d6b0cc372c34ea9a0d99f7679be46eb66e625f822b27a75a5375/system-release-2023.12.20261215-0.amzn2023.noarch.rpm",
+          "version": "2023.12.20261215"
         },
         {
           "arch": "noarch",
