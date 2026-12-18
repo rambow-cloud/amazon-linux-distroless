@@ -72,11 +72,11 @@
     "maxImageMiB": 144
   },
   "nodejs26": {
-    "version": "26.15.0",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "nodejs26-082800e8e339-run50273197333",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs26@sha256:a4230d5ca81562c2bc0a793a776d026317376f9217eb1b9ea6def563f4e4e788",
-    "revision": 2,
+    "version": "26.15.1",
+    "revision": 1,
+    "sourceCommit": "0f3f41e7b06e465b76e41c25bc03e8cedbb30cb8",
+    "previewTag": "nodejs26-0f3f41e7b06e-run50279562344",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs26@sha256:593206e3ce6287e96f22f570c2b3baf2f48b51c6ee133976871aefdae8f0c73d",
     "maxImageMiB": 168
   }
 }
