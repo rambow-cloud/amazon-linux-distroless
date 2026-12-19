@@ -1,82 +1,82 @@
 {
   "java17": {
     "version": "17.0.21.1",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "java17-082800e8e339-run50273143703",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/java17@sha256:fce38393a38d757829f76023ddeb601b739773bf202f8c8a488fa879df3a1ab8",
-    "revision": 9,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "java17-ee2ae2ccf836-run50471727546",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/java17@sha256:7de7fdfe38da335363877e5f07995c1f2003af51ed488096e378bacd797963f7",
+    "revision": 10,
     "maxImageMiB": 112
   },
   "java21": {
     "version": "21.0.13.1",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "java21-082800e8e339-run50273148897",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/java21@sha256:78f701b7af239328c38326da10a3faa4614225f2b90070586fc08bf0d9f5452f",
-    "revision": 9,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "java21-ee2ae2ccf836-run50471730034",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/java21@sha256:3ac3f34685b08f0477d277b96bab29480ed81b8d66d1c61349a0e8b7175a1db6",
+    "revision": 10,
     "maxImageMiB": 112
   },
   "java25": {
     "version": "25.0.5.1",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "java25-082800e8e339-run50273154353",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/java25@sha256:69857d07886bbec7a86f9a0f1c127d4582c99d0155aa39595499e3aa74041527",
-    "revision": 9,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "java25-ee2ae2ccf836-run50471732786",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/java25@sha256:6593f20f89689b1a5d147c293ebc7234eb596cc49c5858794542ee34d96b2c04",
+    "revision": 10,
     "maxImageMiB": 112
   },
   "python311": {
     "version": "3.11.18",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "python311-082800e8e339-run50273159839",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python311@sha256:d82c6603c60639504ea6f0e4def3877640f03c41d902e805e09ebef9de8802db",
-    "revision": 12,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "python311-ee2ae2ccf836-run50471735276",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python311@sha256:ac313a271b77e9720b513d027dbda1c3f04ef10dea261b48bf12404a1007202a",
+    "revision": 13,
     "maxImageMiB": 88
   },
   "python312": {
     "version": "3.12.16",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "python312-082800e8e339-run50273164130",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python312@sha256:5bcdd837c91eb4fad32160b6da55fc50d4a0b4f61525822d446b4dea7fff2cd2",
-    "revision": 12,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "python312-ee2ae2ccf836-run50471737712",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python312@sha256:998ca56c0a5484f5208761e5a114bf37d8f4d8b5a7bc2303f164fe7017dfbb7b",
+    "revision": 13,
     "maxImageMiB": 96
   },
   "python313": {
     "version": "3.13.18",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "python313-082800e8e339-run50273169247",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python313@sha256:f3d7cdbeef12d28b90f5d05da198573a7edf711442b22de5f95554984727e00d",
-    "revision": 12,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "python313-ee2ae2ccf836-run50471740107",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python313@sha256:96b336b3b3f9dbaaaa51e481e9911126ff509e145752773057acc0a01d2f5f79",
+    "revision": 13,
     "maxImageMiB": 104
   },
   "python314": {
     "version": "3.14.11",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "python314-082800e8e339-run50273175125",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python314@sha256:70da50cdb55bfd9b7b7e172132236dbc0e7046d847f38d2115f320cdcda33ef9",
-    "revision": 4,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "python314-ee2ae2ccf836-run50471742647",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/python314@sha256:4bbf9241c7e9a67d8c23ab818ae923c71071fcbefff8a402619195a35ef55a22",
+    "revision": 5,
     "maxImageMiB": 104
   },
   "nodejs22": {
     "version": "22.24.0",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "nodejs22-082800e8e339-run50273184523",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs22@sha256:3885bddc77fcff7cf3f01ed5cd8433249e3d65759733ba92cea86e198b75d647",
-    "revision": 3,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "nodejs22-ee2ae2ccf836-run50471745351",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs22@sha256:5952206f45273cc049c8ba1a87ef9b54aaf3b1fa6d484b3158b2f60ef9955b94",
+    "revision": 4,
     "maxImageMiB": 136
   },
   "nodejs24": {
     "version": "24.24.0",
-    "sourceCommit": "082800e8e339ae987e9826e69c10cc32f4b56d32",
-    "previewTag": "nodejs24-082800e8e339-run50273191339",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs24@sha256:55d8063c5700d1fa9d3eddb783f5acd2e7b8c1878aa18c5a6c629f62699a07e5",
-    "revision": 2,
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "nodejs24-ee2ae2ccf836-run50471747720",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs24@sha256:e46df5e9440379a7754778f3a2bddd7fe97ad83c844e8a330324cda662357e8b",
+    "revision": 3,
     "maxImageMiB": 144
   },
   "nodejs26": {
     "version": "26.15.1",
-    "revision": 1,
-    "sourceCommit": "0f3f41e7b06e465b76e41c25bc03e8cedbb30cb8",
-    "previewTag": "nodejs26-0f3f41e7b06e-run50279562344",
-    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs26@sha256:593206e3ce6287e96f22f570c2b3baf2f48b51c6ee133976871aefdae8f0c73d",
+    "sourceCommit": "ee2ae2ccf83656f0611c1e6257d86e9fe91f902a",
+    "previewTag": "nodejs26-ee2ae2ccf836-run50471750199",
+    "reference": "ghcr.io/rambow-cloud/amazon-linux-distroless/nodejs26@sha256:7a53153df2fbf8668c02f53c8e939998463bfe9962ac9efa6e1401253425c7e1",
+    "revision": 2,
     "maxImageMiB": 168
   }
 }
